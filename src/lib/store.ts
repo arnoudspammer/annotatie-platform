@@ -58,6 +58,35 @@ export function addAnnotation(
   return ann;
 }
 
+export function updateAnnotation(
+  id: string,
+  updates: {
+    categoryId: string;
+    comment: string;
+    author: string;
+    sourceUrl?: string;
+  }
+) {
+  const ann = state.annotations.find((a) => a.id === id);
+  if (!ann) return;
+  ann.categoryId = updates.categoryId;
+  ann.comment = updates.comment;
+  ann.author = updates.author;
+  ann.sourceUrl = updates.sourceUrl;
+
+  // Also update in paragraph
+  const para = state.paragraphs[ann.paragraphIndex];
+  if (para) {
+    const pAnn = para.annotations.find((a) => a.id === id);
+    if (pAnn) {
+      pAnn.categoryId = updates.categoryId;
+      pAnn.comment = updates.comment;
+      pAnn.author = updates.author;
+      pAnn.sourceUrl = updates.sourceUrl;
+    }
+  }
+}
+
 export function removeAnnotation(id: string) {
   const ann = state.annotations.find((a) => a.id === id);
   if (!ann) return;
